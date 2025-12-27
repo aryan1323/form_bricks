@@ -1,0 +1,65 @@
+x-environment: &environment
+  environment:
+    ######################################################## REQUIRED ########################################################
+
+    # Public-facing URL of Formbricks
+    WEBAPP_URL: "http://localhost:3000"
+
+    # Must be same as WEBAPP_URL
+    NEXTAUTH_URL: "http://localhost:3000"
+
+    # PostgreSQL DB for Formbricks
+    DATABASE_URL: "postgresql://postgres:postgres@postgres:5432/formbricks?schema=public"
+
+    # NextAuth secret (random hex string)
+    NEXTAUTH_SECRET: "8f3c4c9c2a0e4d71a6b8b13a5e2fd8a6c9f24c8b1e4d72a6c8e1b0d3f4a9e7"
+
+    # Encryption key (random hex string)
+    ENCRYPTION_KEY: "c4a9e73f8d1b0e6a2c9f4d7b8e13a6f2d9c8e4b1a0d73c6f8e9b2a1"
+
+    # Cron job secret
+    CRON_SECRET: "a9e2c8f7d6b1e03c4f8a9d2b7e6c1f3a0e8d4b9c2f7a6e1"
+
+    # Redis connection
+    REDIS_URL: "redis://redis:6379"
+
+    ############################################## OPTIONAL (APP CONFIGURATION) ##############################################
+
+    EMAIL_VERIFICATION_DISABLED: 1
+    PASSWORD_RESET_DISABLED: 1
+
+services:
+  postgres:
+    restart: always
+    image: pgvector/pgvector:pg17
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    environment:
+      POSTGRES_PASSWORD: postgres
+
+  redis:
+    restart: always
+    image: valkey/valkey@sha256:12ba4f45a7c3e1d0f076acd616cb230834e75a77e8516dde382720af32832d6d
+    command: valkey-server --appendonly yes
+    volumes:
+      - redis:/data
+    ports:
+      - "6379:6379"
+
+  formbricks:
+    restart: always
+    image: ghcr.io/formbricks/formbricks:latest
+    depends_on:
+      - postgres
+      - redis
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./saml-connection:/home/nextjs/apps/web/saml-connection
+    <<: *environment
+
+volumes:
+  postgres:
+    driver: local
+  redis:
+    driver: local

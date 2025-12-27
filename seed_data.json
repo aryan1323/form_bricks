@@ -1,0 +1,226 @@
+{
+  "seedData": {
+    "dashboardUsers": [
+      {
+        "email": "alice.admin@example.com",
+        "name": "Alice Admin",
+        "role": "manager"
+      },
+      {
+        "email": "bob.manager@example.com",
+        "name": "Bob Manager",
+        "role": "owner"
+      },
+      {
+        "email": "charlie.owner@example.com",
+        "name": "Charlie Owner",
+        "role": "owner"
+      },
+      {
+        "email": "david.lead@example.com",
+        "name": "David Lead",
+        "role": "owner"
+      },
+      {
+        "email": "eve.product@example.com",
+        "name": "Eve Product",
+        "role": "manager"
+      },
+      {
+        "email": "frank.growth@example.com",
+        "name": "Frank Growth",
+        "role": "owner"
+      },
+      {
+        "email": "grace.ops@example.com",
+        "name": "Grace Ops",
+        "role": "owner"
+      },
+      {
+        "email": "hank.strategy@example.com",
+        "name": "Hank Strategy",
+        "role": "owner"
+      },
+      {
+        "email": "ivy.ux@example.com",
+        "name": "Ivy UX",
+        "role": "manager"
+      },
+      {
+        "email": "jack.tech@example.com",
+        "name": "Jack Tech",
+        "role": "owner"
+      }
+    ],
+    "surveys": [
+      {
+        "name": "Survey 1: Feedback",
+        "status": "inProgress",
+        "type": "link",
+        "displayOption": "displayOnce",
+        "languages": [],
+        "questions": [
+          {
+            "id": "q1",
+            "type": "openText",
+            "headline": {
+              "default": "How was your experience?"
+            },
+            "inputType": "text",
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "Survey 2: Product Review",
+        "status": "draft",
+        "type": "app",
+        "displayOption": "respondMultiple",
+        "languages": [],
+        "questions": [
+          {
+            "id": "q1",
+            "type": "rating",
+            "headline": {
+              "default": "Rate our product"
+            },
+            "rating": {
+              "range": 5,
+              "scale": "star"
+            }
+          },
+          {
+            "id": "q2",
+            "type": "multipleChoiceSingle",
+            "headline": {
+              "default": "What do you like most about our product?"
+            },
+            "options": [
+              "Option A",
+              "Option B",
+              "Option C"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Survey 3: Customer Support",
+        "status": "paused",
+        "type": "link",
+        "displayOption": "displaySome",
+        "languages": [],
+        "questions": [
+          {
+            "id": "q1",
+            "type": "date",
+            "headline": {
+              "default": "When did you first encounter the issue?"
+            }
+          },
+          {
+            "id": "q2",
+            "type": "contactInfo",
+            "headline": {
+              "default": "How would you like us to follow up with you?"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Survey 4: NPS",
+        "status": "completed",
+        "type": "app",
+        "displayOption": "respondMultiple",
+        "languages": [],
+        "questions": [
+          {
+            "id": "q1",
+            "type": "nps",
+            "headline": {
+              "default": "How likely are you to recommend our service?"
+            }
+          },
+          {
+            "id": "q2",
+            "type": "openText",
+            "headline": {
+              "default": "What did you like most about our service?"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Survey 5: Product Features",
+        "status": "inProgress",
+        "type": "link",
+        "displayOption": "respondMultiple",
+        "languages": [],
+        "questions": [
+          {
+            "id": "q1",
+            "type": "matrix",
+            "headline": {
+              "default": "Rate the importance of each feature"
+            },
+            "options": [
+              "Feature A",
+              "Feature B",
+              "Feature C"
+            ]
+          },
+          {
+            "id": "q2",
+            "type": "ranking",
+            "headline": {
+              "default": "Rank your top 3 features"
+            }
+          }
+        ]
+      }
+    ],
+    "responses": [
+      {
+        "survey_name": "Survey 1: Feedback",
+        "data": {
+          "q1": "I had a very positive experience. The staff was friendly and helpful, and the product met my expectations."
+        }
+      },
+      {
+        "survey_name": "Survey 2: Product Review",
+        "data": {
+          "q1": 4,
+          "q2": "Option B"
+        }
+      },
+      {
+        "survey_name": "Survey 3: Customer Support",
+        "data": {
+          "q1": "2023-02-15T14:30:00Z",
+          "q2": 4
+        }
+      },
+      {
+        "survey_name": "Survey 4: NPS",
+        "data": {
+          "q1": 9,
+          "q2": "The ease of use and the prompt customer support were impressive. The service was also very reliable, which gave me peace of mind."
+        }
+      },
+      {
+        "survey_name": "Survey 5: Product Features",
+        "data": {
+          "q1": {
+            "Feature A": 7,
+            "Feature B": 4,
+            "Feature C": 2
+          },
+          "q2": [
+            1,
+            2,
+            3
+          ]
+        }
+      }
+    ]
+  }
+}
